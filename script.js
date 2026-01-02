@@ -57,7 +57,7 @@ function startQuiz() {
 function showQuestion() {
   resetState();
   let currentQuestion = questions[currentQuestionIndex];
-  let questionNo = (currentQuestionIndex = 1);
+  let questionNo = currentQuestionIndex + 1;
   questionElement.innerHTML = questionNo + ". " + currentQuestion.question;
 
   //   Code that displays the answers
@@ -101,9 +101,16 @@ function selectAnswer(e) {
   nextButton.style.display = "block";
 }
 
+function showScore() {
+  resetState();
+  questionElement.innerHTML = `You scored ${score} out of ${questions.length}!`;
+  nextButton.innerHTML = "Play Again";
+  nextButton.style.display = "block";
+}
+
 function handleNextButton() {
   currentQuestionIndex++;
-  if (currentQuestionIndex < question.length) {
+  if (currentQuestionIndex < questions.length) {
     showQuestion();
   } else {
     showScore();
