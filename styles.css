@@ -50,6 +50,7 @@ body {
   transition: all 0.3s;
 }
 
+/* :not below excludes any .btn elements that have a disabled attribute */
 .btn:hover:not([disabled]) {
   background: #222;
   color: #fff;
