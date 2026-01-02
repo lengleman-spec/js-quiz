@@ -87,6 +87,7 @@ function selectAnswer(e) {
   const isCorrect = selectedBtn.dataset.correct === "true";
   if (isCorrect) {
     selectedBtn.classList.add("correct");
+    score++;
   } else {
     selectedBtn.classList.add("incorrect");
   }
@@ -99,7 +100,22 @@ function selectAnswer(e) {
   });
   nextButton.style.display = "block";
 }
+
+function handleNextButton() {
+  currentQuestionIndex++;
+  if (currentQuestionIndex < question.length) {
+    showQuestion();
+  } else {
+    showScore();
+  }
+}
+
+nextButton.addEventListener("click", () => {
+  if (currentQuestionIndex < questions.length) {
+    handleNextButton();
+  } else {
+    startQuiz();
+  }
+});
 // Calling the function to get it to run - displays both the question and the answers.
 startQuiz();
-
-// Hide the hover effect when selecting the 'next' button
