@@ -101,3 +101,5 @@ function selectAnswer(e) {
 }
 // Calling the function to get it to run - displays both the question and the answers.
 startQuiz();
+
+// Hide the hover effect when selecting the 'next' button
